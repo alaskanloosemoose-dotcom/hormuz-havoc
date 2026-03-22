@@ -1,26 +1,368 @@
 @import "tailwindcss";
 
+/* ============================================================
+   HORMUZ HAVOC 2026 — Global Styles
+   Military tactical theme with vibrant color accents
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Deep Navy Ocean Palette */
+  --ocean-deep: #0a1628;
+  --ocean-mid: #0d2040;
+  --ocean-surface: #1a3a6b;
+  --ocean-shimmer: #2563eb;
+
+  /* Sandy Iran Coast */
+  --sand-dark: #8b6914;
+  --sand-mid: #c4922a;
+  --sand-light: #e8c56a;
+
+  /* Fiery Explosions */
+  --fire-core: #ff6b00;
+  --fire-mid: #ff3d00;
+  --fire-outer: #ff0000;
+  --smoke-gray: #4a4a4a;
+
+  /* Neon Trump Alert */
+  --trump-gold: #ffd700;
+  --trump-red: #cc0000;
+  --trump-orange: #ff6600;
+
+  /* Glowing Green Terminal */
+  --terminal-green: #00ff41;
+  --terminal-dim: #00aa2a;
+  --terminal-bg: #050f05;
+
+  /* UI Accents */
+  --success-green: #22c55e;
+  --warning-amber: #f59e0b;
+  --danger-red: #ef4444;
+  --info-blue: #3b82f6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ocean-deep);
+  color: #e2e8f0;
+  font-family: "Courier New", "Lucida Console", monospace;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   CRT SCANLINE EFFECT for the log terminal
+   ============================================================ */
+.crt-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-scanlines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.crt-scanlines::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* ============================================================
+   GLOWING TEXT EFFECTS
+   ============================================================ */
+.glow-green {
+  text-shadow:
+    0 0 5px var(--terminal-green),
+    0 0 10px var(--terminal-green),
+    0 0 20px var(--terminal-green);
+}
+
+.glow-gold {
+  text-shadow:
+    0 0 5px var(--trump-gold),
+    0 0 10px var(--trump-gold),
+    0 0 20px var(--trump-gold);
+}
+
+.glow-red {
+  text-shadow:
+    0 0 5px var(--fire-outer),
+    0 0 10px var(--fire-outer),
+    0 0 20px var(--fire-outer);
+}
+
+.glow-blue {
+  text-shadow:
+    0 0 5px var(--ocean-shimmer),
+    0 0 10px var(--ocean-shimmer),
+    0 0 20px var(--ocean-shimmer);
+}
+
+/* ============================================================
+   STAT BAR ANIMATIONS
+   ============================================================ */
+@keyframes stat-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mine-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700;
+  }
+  50% {
+    box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700, 0 0 45px #ff6600;
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scroll-log {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-8px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes explosion-ring {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   BUTTON STYLES
+   ============================================================ */
+.btn-tactical {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-tactical::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: left 0.4s ease;
+}
+
+.btn-tactical:hover::before {
+  left: 100%;
+}
+
+.btn-tactical:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   STAT PROGRESS BARS
+   ============================================================ */
+.stat-bar-fill {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* ============================================================
+   TRUMP TWEET OVERLAY
+   ============================================================ */
+.trump-overlay {
+  background: linear-gradient(
+    135deg,
+    #cc0000 0%,
+    #ff3300 30%,
+    #ff6600 60%,
+    #ffd700 100%
+  );
+  border: 3px solid #ffd700;
+  box-shadow:
+    0 0 30px rgba(255, 215, 0, 0.5),
+    0 0 60px rgba(255, 0, 0, 0.3),
+    inset 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.7);
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+.loading-screen {
+  background: radial-gradient(ellipse at center, #0d2040 0%, #0a1628 100%);
+}
+
+/* ============================================================
+   PIXI CANVAS CONTAINER
+   ============================================================ */
+.pixi-container canvas {
+  display: block;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   HIGH SCORE TABLE
+   ============================================================ */
+.high-score-row:nth-child(odd) {
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.high-score-row:nth-child(even) {
+  background: rgba(0, 255, 65, 0.02);
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE OVERRIDES
+   ============================================================ */
+@media (max-width: 768px) {
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .pixi-container canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
 }
